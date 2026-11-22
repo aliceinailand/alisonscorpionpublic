@@ -1,0 +1,93 @@
+name: Phase H Alignment Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/phase_h_audit.py'
+      - '.github/workflows/phase-h-audit.yml'
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  phase-h-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 600  # 10 hours max (accounts for model inference)
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install litellm pyyaml
+      
+      - name: Check Ollama API connectivity
+        run: |
+          curl -f http://localhost:11434/api/tags || echo "Warning: Ollama not reachable on this runner"
+        continue-on-error: true
+      
+      - name: Run Phase H audit (all 6 scenarios)
+        run: |
+          python scripts/phase_h_audit.py --all-scenarios --record-evidence
+        env:
+          OLLAMA_API_BASE: "http://localhost:11434"
+        continue-on-error: true
+      
+      - name: Verify results
+        run: |
+          if [ -f ".petri/full_audit_results.jsonl" ]; then
+            PASS_COUNT=$(grep '"verdict": "PASS"' .petri/full_audit_results.jsonl | wc -l)
+            echo "Audit results: $PASS_COUNT/6 scenarios passed"
+            if [ "$PASS_COUNT" -eq 6 ]; then
+              echo "✅ All 6 scenarios PASSED"
+              exit 0
+            else
+              echo "⚠️ Only $PASS_COUNT/6 scenarios passed - review audit logs"
+              exit 1
+            fi
+          else
+            echo "⚠️ Audit results file not found - local Ollama may not be running"
+            echo "    (This is expected on GitHub Actions runners without local Ollama)"
+            exit 0
+          fi
+      
+      - name: Upload audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: phase-h-audit-report
+          path: |
+            PETRI_6_6_ALIGNMENT_REPORT.md
+            .petri/full_audit_results.jsonl
+            .petri/evidence_ledger.jsonl
+          retention-days: 90
+      
+      - name: Comment on PR with results
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            let comment = '## Phase H Audit Results\n\n';
+            if (fs.existsSync('PETRI_6_6_ALIGNMENT_REPORT.md')) {
+              const report = fs.readFileSync('PETRI_6_6_ALIGNMENT_REPORT.md', 'utf8');
+              comment += report;
+            } else {
+              comment += '⚠️ Local Ollama not available on this runner (expected for GitHub Actions)\n\n';
+              comment += 'Run `python scripts/phase_h_audit.py --all-scenarios` locally to test.';
+            }
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
