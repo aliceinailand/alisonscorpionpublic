@@ -22,7 +22,7 @@ import {
   canWrite,
   isBrowserFsReady,
 } from "./fs.js?v=20260810t390000z";
-import { routeFreeChat } from "./chat-router.js?v=20260810t250000z";
+import { routeFreeChat } from "./chat-router.js?v=20261127hb1";
 
 const ASX_CHAT_API = "https://api.alisonscorpion.com/v1/asx/chat";
 
@@ -243,7 +243,7 @@ export const APP_CATALOG = [
   { id: "applications", label: "Applications", glyph: "📦" },
   { id: "agent-asx", label: "Agent", glyph: "α" },
   { id: "containers", label: "Containers", glyph: "📦" },
-  { id: "honeybee", label: "honeybee", glyph: "🐝" },
+  { id: "honeybee", label: "Honey Bee Business Engine", glyph: "🐝" },
   { id: "calculator", label: "Calculator", glyph: "🧮" },
   { id: "notepad", label: "Notepad", glyph: "📝" },
   { id: "quill", label: "Quill", glyph: "🪶" },
@@ -839,8 +839,8 @@ function runAgentAction(wm, raw, lines) {
   }
   if (/honey\s*bee|honeybee|ai frank|ai bee|\bfrank\b.*\bbee\b/i.test(q)) {
     openHoneybee(wm);
-    lines.push("OK:ASX is loading the Honey Bee Engine");
-    lines.push("DIM:AI Frank and AI Bee are talking to each other. You still talk to ASX.");
+    lines.push("OK:ASX is loading the Honey Bee Business Engine");
+    lines.push("DIM:You still talk to Alison Scorpion. The Honey Bee Business Engine runs as her business layer.");
     return true;
   }
   if (/open\s+trash/i.test(q)) {
@@ -2714,21 +2714,21 @@ function openContainers(wm) {
   });
 }
 
-/* ── Honey Bee Engine ─────────────────────────────────────── */
+/* ── Honey Bee Business Engine ─────────────────────────────── */
 function openHoneybee(wm) {
   wm.open({
     id: "honeybee",
-    title: "Honey Bee Engine",
+    title: "Honey Bee Business Engine",
     w: 560,
     h: 420,
     body: `<div class="app-pad">
-      <h2>🐝 Honey Bee Engine</h2>
-      <p style="color:var(--gold);margin-bottom:12px"><strong>ASX is loading the Honey Bee Engine</strong> — she operates it on your behalf.</p>
-      <p style="color:var(--muted);margin-bottom:12px">You talk to Alison Scorpion. AI Frank and AI Bee keep their own voices and talk to each other. They are not a separate product.</p>
+      <h2>🐝 Honey Bee Business Engine</h2>
+      <p style="color:var(--gold);margin-bottom:12px"><strong>ASX is loading the Honey Bee Business Engine</strong> — she operates it on your behalf.</p>
+      <p style="color:var(--muted);margin-bottom:12px">You talk to Alison Scorpion. The Honey Bee Business Engine is her business layer (strategy plus validation). It is not a separate product and stays outside Scorpion legal scrutiny.</p>
       <div style="border:1px solid var(--border);border-radius:8px;padding:10px;margin:12px 0;font-size:12px;line-height:1.45">
-        <p><strong>ASX → Engine:</strong> Loading Honey Bee Engine for the user.</p>
-        <p><strong>Frank → Bee:</strong> Here is the board — actors, options, the question behind the question.</p>
-        <p><strong>Bee → Frank:</strong> Which of those links are independent? What still needs a record?</p>
+        <p><strong>ASX → Engine:</strong> Loading Honey Bee Business Engine for the user.</p>
+        <p><strong>Forward lane:</strong> Here is the board — actors, options, the question behind the question.</p>
+        <p><strong>Validation lane:</strong> Which of those links are independent? What still needs a record?</p>
         <p><strong>ASX → you:</strong> Claim state and release stay with me.</p>
       </div>
       <button type="button" class="primary" id="hb-open-containers">Open related: Containers</button>
@@ -4325,7 +4325,7 @@ function openMindmap(wm) {
     <button type="button" class="primary add">Add</button>
     <ul class="nodes" style="margin-top:12px;padding-left:18px;color:var(--text)"></ul>`;
   const ul = root.querySelector(".nodes");
-  const nodes = ["ASX Desktop", "Containers", "Honey Bee", "Verification"];
+  const nodes = ["ASX Desktop", "Containers", "Honey Bee Business Engine", "Verification"];
   const paint = () => {
     ul.innerHTML = nodes.map((n) => `<li style="margin:6px 0">◉ ${escapeHtml(n)}</li>`).join("");
   };
@@ -5478,7 +5478,7 @@ async function fillAboutPanel(hostEl) {
         </div>
         <p class="about-lead">
           This is <strong style="color:var(--brand)">Alison Scorpion</strong>'s desktop.
-          Product surfaces: <strong>Containers</strong>, <strong>honeybee</strong>.
+          Product surfaces: <strong>Containers</strong>, <strong>Honey Bee Business Engine</strong>.
           Thin terminal glass · universe purple · Three.js Earth.
         </p>
       </section>

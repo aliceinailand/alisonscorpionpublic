@@ -312,7 +312,7 @@ export const FS = {
   "/opt/honeybee": {
     type: "file",
     label: "honeybee",
-    content: "ASX is loading the Honey Bee Engine. She operates AI Frank and AI Bee on behalf of the user.\n",
+    content: "ASX is loading the Honey Bee Business Engine. She operates that business layer on behalf of the user.\n",
   },
   "/var": { type: "dir", label: "var", children: ["log"] },
   "/var/log": { type: "dir", label: "log", admin: true, children: ["asx.log"] },

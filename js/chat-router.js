@@ -22,8 +22,8 @@ const FAQ = [
     a: "Containers is Alison's product surface on this desktop — open the Containers app from Applications → ASX.",
   },
   {
-    re: /honey\s*bee|honeybee/i,
-    a: "ASX is loading the Honey Bee Engine — she operates AI Frank and AI Bee on your behalf. You still talk to Alison Scorpion. Open the honeybee app to see how they communicate.",
+    re: /honey\s*bee|honeybee|ai frank|ai bee/i,
+    a: "ASX is loading the Honey Bee Business Engine — her business layer on your behalf. You still talk to Alison Scorpion. Open the Honey Bee Business Engine app to see how it works.",
   },
   {
     re: /what time|current time|date today/i,
