@@ -411,6 +411,11 @@ function openAsxBrowserWindow(wm, opts = {}) {
         "p",
         "",
         "Ask ASX (toolbar) talks to the same bridge. In the native window: Ctrl+E toggles the Agent sidebar; Settings › Extensions lists the ASX Agent addon."
+      ),
+      el(
+        "p",
+        "",
+        "Research tools in the native window (deterministic, no cloud LLM): Named Sessions, Search All Tabs (Ctrl+Shift+F), Tab Notes, and Deep Thought Brief (form 42 — Ctrl+Shift+B) which turns open tabs into a local evidence ledger and answer shell under ~/.config/asx-satellite/deep-thought/."
       )
     );
     const list = document.createElement("div");
